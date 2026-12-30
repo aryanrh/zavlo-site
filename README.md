@@ -1,6 +1,6 @@
 # zavlo.aryanrh.in
 
-The website of Zavlo: front page, privacy policy, terms and disclaimer. Plain HTML, CSS and one small script for the animations. No cookies, no trackers, no libraries, nothing loaded from anywhere else.
+The website of Zavlo: front page, privacy policy, terms and disclaimer. Plain HTML, CSS and two small scripts: `site.js` for the front page's animations, and `look.js`, which makes every page wear the finish picked on the front page. The pick is kept in the visitor's own browser. No cookies, no trackers, no libraries, nothing loaded from anywhere else.
 
 ## Put it online
 

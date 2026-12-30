@@ -1,10 +1,30 @@
 @font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
-:root{--canvas:#070709;--surface:#0d0e12;--line:#ffffff1a;--text:#fff;--soft:#d4d4d4;--dim:#a3a3a3;--accent:#10b981;--gain:#34d399;--loss:#fb7185;--glow:#06402e88;color-scheme:dark}
+:root{--canvas:#070709;--surface:#0d0e12;--panel:#0b0c10;--line:#ffffff1a;--text:#fff;--soft:#d4d4d4;--dim:#a3a3a3;--accent:#10b981;--gain:#34d399;--loss:#fb7185;--glow:#06402e88;--side:#20164655;--m1:#17191f;--m2:#0b2a20;--m3:#3b4742;--ink:#5eebb5;--ink2:#d4d4d4;color-scheme:dark}
+/* The finish the visitor picked. look.js puts its name on <html>; with none there, the page is emerald. */
+[data-look=gold]{--canvas:#0b0907;--side:#2c1f0e55;--accent:#e2c17a;--gain:#e2c17a;--glow:#4a371488;--m1:#d3ae62;--m2:#f6e3b4;--m3:#fff3d0;--ink:#35260a;--ink2:#4a3510}
+[data-look=sapphire]{--canvas:#070a13;--side:#13113755;--accent:#6ea8fe;--gain:#6ea8fe;--glow:#16306e99;--m1:#101c45;--m2:#16306e;--m3:#3d63b8;--ink:#b4d2ff;--ink2:#dbe8ff}
+[data-look=rose]{--canvas:#0d0909;--side:#301e2255;--accent:#f0a6a0;--gain:#f0a6a0;--glow:#5a2a2a88;--m1:#dda59a;--m2:#f7d9d0;--m3:#ffeae4;--ink:#3a1815;--ink2:#54241f}
+[data-look=platinum]{--canvas:#0a0b0d;--side:#21232855;--accent:#d5dbe3;--gain:#d5dbe3;--glow:#33405288;--m1:#b9c1cc;--m2:#f4f6f9;--m3:#fff;--ink:#1b222c;--ink2:#2c3644}
+[data-look=ruby]{--canvas:#0e070a;--side:#26061255;--accent:#f0609a;--gain:#f5719f;--glow:#4d0f2a99;--m1:#3d0b1e;--m2:#6e1233;--m3:#a83a61;--ink:#ffb3cf;--ink2:#ffdbe7}
+[data-look=amethyst]{--canvas:#0b0812;--side:#1e0e3955;--accent:#b794f6;--gain:#b794f6;--glow:#3d1f7888;--m1:#241145;--m2:#3d1f78;--m3:#7950c0;--ink:#dcc8ff;--ink2:#ece1ff}
+html[data-look]{--surface:color-mix(in srgb,var(--accent) 5%,#0d0e12);--panel:color-mix(in srgb,var(--accent) 5%,#0b0c10);--line:color-mix(in srgb,var(--accent) 20%,#0000)}
+/* Named as colours, so that a browser can fade from one finish to the next. */
+@property --canvas{syntax:"<color>";inherits:true;initial-value:#0000}
+@property --accent{syntax:"<color>";inherits:true;initial-value:#0000}
+@property --gain{syntax:"<color>";inherits:true;initial-value:#0000}
+@property --glow{syntax:"<color>";inherits:true;initial-value:#0000}
+@property --side{syntax:"<color>";inherits:true;initial-value:#0000}
+@property --m1{syntax:"<color>";inherits:true;initial-value:#0000}
+@property --m2{syntax:"<color>";inherits:true;initial-value:#0000}
+@property --m3{syntax:"<color>";inherits:true;initial-value:#0000}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#0000}
+@property --ink2{syntax:"<color>";inherits:true;initial-value:#0000}
+html{transition:--canvas .6s,--accent .6s,--gain .6s,--glow .6s,--side .6s,--m1 .6s,--m2 .6s,--m3 .6s,--ink .6s,--ink2 .6s}
 *{box-sizing:border-box;margin:0}
 html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--canvas);color:var(--soft);font:400 17px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-inline:max(24px,calc(50vw - 560px))}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vw 50vh at 0 0,var(--glow),#0000),radial-gradient(50vw 45vh at 100% 10%,#20164655,#0000)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vw 50vh at 0 0,var(--glow),#0000),radial-gradient(50vw 45vh at 100% 10%,var(--side),#0000)}
 a{color:var(--gain);text-underline-offset:3px}
 a:focus-visible{outline:2px solid var(--gain);outline-offset:4px;border-radius:4px}
 .skip{position:absolute;left:-999px}.skip:focus{left:24px;top:12px;z-index:9;background:#fff;color:#000;padding:8px 14px}
@@ -14,7 +34,10 @@ strong{color:var(--text);font-weight:600}
 small,.small{font:400 13px/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--dim)}
 
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:22px 0}
-.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:650;font-size:20px;letter-spacing:-.02em}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:650;font-size:20px;letter-spacing:-.02em;position:relative;isolation:isolate}
+/* The green blade of the mark takes the colour of the finish and keeps its own light and shade. */
+[data-look] .brand::before{content:"";position:absolute;left:0;top:50%;width:30px;aspect-ratio:1;translate:0 -50%;background:var(--accent);-webkit-mask:url(img/mark.webp) center/contain no-repeat;mask:url(img/mark.webp) center/contain no-repeat;clip-path:polygon(100% 0,100% 100%,0 100%);mix-blend-mode:color}
+@media(forced-colors:active){.brand::before{display:none}}
 nav{display:flex;flex-wrap:wrap;gap:4px 22px}
 nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--dim);text-decoration:none;font-size:15px;padding:8px 0}
 nav a:hover,nav a[aria-current]{color:var(--text)}

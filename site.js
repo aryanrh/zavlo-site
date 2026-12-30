@@ -143,12 +143,31 @@ function make() {
 }
 who.addEventListener('input', make);
 $$('.dot').forEach(b => b.addEventListener('click', () => {
-  root.dataset.look = b.dataset.look;
-  $$('.dot').forEach(o => o.setAttribute('aria-pressed', o === b));
+  try { localStorage.setItem('look', b.dataset.look); } catch { /* Storage is blocked: the look lasts for this page only. */ }
+  wear(b.dataset.look);
   pattern(900);
   runs.set(sum, {});
-  backdrop();
+  wait(650).then(() => backdrop()); // Once the fade is over: drawing it in every frame is too much for a phone
 }));
+wear(root.dataset.look);
+/** The mark as the card on the page shows it, in the colours of the finish. */
+function tinted(mark) {
+  if (!root.dataset.look) return mark;
+  const c = document.createElement('canvas'), p = c.getContext('2d'), size = c.width = c.height = 156;
+  p.drawImage(mark, 0, 0, size, size);
+  const tint = getComputedStyle(mark.parentNode, '::before');
+  p.save();
+  if (tint.mixBlendMode === 'color') {
+    p.moveTo(size, 0); p.lineTo(size, size); p.lineTo(0, size); p.clip();
+    p.globalCompositeOperation = 'color';
+  }
+  p.fillStyle = tint.backgroundColor;
+  p.fillRect(0, 0, size, size);
+  p.restore();
+  p.globalCompositeOperation = 'destination-in';
+  p.drawImage(mark, 0, 0, size, size);
+  return c;
+}
 // The card as a picture, drawn on the visitor's own device: to keep, or to send to someone.
 $('#keep').addEventListener('click', async () => {
   try {
@@ -165,7 +184,7 @@ $('#keep').addEventListener('click', async () => {
     p.drawImage(art, 640, -115);
     p.fillStyle = hue('--ink2');
     p.font = '650 58px Inter';
-    if (mark?.complete && mark.naturalWidth > 0) p.drawImage(mark, 105, 95, 78, 78);
+    if (mark?.complete && mark.naturalWidth > 0) p.drawImage(tinted(mark), 105, 95, 78, 78);
     p.fillText('zavlo', 205, 153, W - 260);
     p.font = '400 38px "JetBrains Mono"';
     p.fillText($('#owner').textContent.toUpperCase(), 110, 890, W - 220);
