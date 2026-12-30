@@ -7,23 +7,30 @@
 <title>Privacy policy · Zavlo</title>
 <meta name="description" content="What Zavlo keeps on your phone, and the few times it uses the internet.">
 <meta name="theme-color" content="#070709">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Zavlo">
+<meta property="og:title" content="Privacy policy · Zavlo">
+<meta property="og:description" content="What Zavlo keeps on your phone, and the few times it uses the internet.">
+<meta property="og:url" content="https://zavlo.aryanrh.in/privacy.html">
 <link rel="canonical" href="https://zavlo.aryanrh.in/privacy.html">
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the page</a>
 <header class="top">
 <a class="brand" href="./"><img src="img/mark.webp" alt="" width="30" height="30">zavlo</a>
 <nav aria-label="Pages">
-<a href="privacy.html" aria-current=page>Privacy</a>
+<a href="privacy.html" aria-current="page">Privacy</a>
 <a href="terms.html">Terms</a>
 <a href="disclaimer.html">Disclaimer</a>
 </nav>
 </header>
-<main class="paper">
+<main class="paper" id="main">
+<nav class="trail" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">Privacy policy</li></ol></nav>
 <h1>Privacy policy</h1>
-<p class="date">Last updated: 29 December 2026</p>
-<p>Zavlo is a personal finance app that works on your phone. It has no account, no ads, no analytics and no server of ours. We never receive what you put in it, so we can't see it, sell it or lose it.</p>
+<p class="date">Last updated: 30 December 2026</p>
+<p>Zavlo is a personal finance app that works on your phone. It has no account, no ads, no analytics, and no server that receives anything about you. We never receive what you put in it, so we can't see it, sell it or lose it.</p>
 <h2 id="what-stays-on-your-phone">What stays on your phone</h2>
 <ul>
 <li>Your holdings, loans, SIPs, spends, cards, bills, goals, budgets and settings, and what you tell Zavlo about yourself, such as a name, a date of birth, your work and your income, are kept in an encrypted database on this phone. The key is held in the phone's own secure storage.</li>
@@ -46,20 +53,23 @@
 <p>If you switch them on, Zavlo looks at your dues once a day and shows a notification. This happens on your phone and nothing is sent anywhere. If your phone hides sensitive notifications on the lock screen, it says only that something is due.</p>
 <h2 id="when-zavlo-uses-the-internet">When Zavlo uses the internet</h2>
 <ul>
-<li><strong>Prices, only if you connect a source.</strong> Zavlo comes without any price service and asks nobody for prices by itself. You can type prices, or take them from your statements. If you connect one of these, your phone talks to it directly, never through us:</li>
-<li>Your own Angel One account: Zavlo signs in with your API key, client code, PIN and authenticator key, and sends the codes of the shares it needs prices for. If you ask for it, it reads the list of your holdings there. It contains no function to place an order.</li>
-<li>An address you typed yourself: Zavlo opens that address, with your key if you gave one. If the address asks for one holding at a time, the code of that holding is sent to it.</li>
-<li><strong>Crypto wallets.</strong> Only if you add a wallet address, that address is sent to a public blockchain explorer to read its balance.</li>
+<li><strong>Updates and messages from us.</strong> When you open Zavlo it reads one small public file from our website, zavlo.aryanrh.in, at most every half hour. It holds the newest version number, messages to everyone and the government's savings rates. The request is the same from every phone and carries nothing about you or your records, and we get no list of who read it. The website is hosted by GitHub, which sees an IP address as with any web page. Switch it off under Settings, Updates and messages.</li>
+<li><strong>Prices, only if you connect a source.</strong> Zavlo comes without any price service and asks nobody for prices by itself. You can type prices, or take them from your statements. If you connect one of these, your phone talks to it directly, never through us:
+<ul>
+<li><strong>Angel One.</strong> If you connect your account, Zavlo sends your API key, client code, PIN and a one-time code to Angel One to sign in. Your phone generates the code from your authenticator key (TOTP secret). That secret stays on your phone. Zavlo encrypts the saved sign-in details on this phone and excludes them from backups. Angel One may receive search terms, exchange and security identifiers, and the dates requested for price charts. Zavlo reads your holdings only when you ask. It cannot place orders.</li>
+<li><strong>Your own price source.</strong> Zavlo contacts the address you enter, with your key if you supply one. Depending on your address template, it may send a symbol, an ISIN or a date.</li>
+</ul></li>
+<li><strong>Crypto wallets.</strong> When you add a wallet, Zavlo sends the wallet address and any relevant token contract addresses to public blockchain services to read balances. For a Bitcoin wallet tracked on the Bitcoin page, it also requests the confirmed transaction history for that address.</li>
 <li><strong>Google Drive.</strong> Only if you choose it, your encrypted backup is saved to your own Google Drive. Zavlo can see only the backup files it made. The file is locked with your password before it leaves the phone. Zavlo's use of information received from Google APIs follows the Google API Services User Data Policy, including its Limited Use requirements.</li>
-<li><strong>Purchases.</strong> Google Play handles payment. Zavlo learns only which plan is active. We never see your card or bank details.</li>
+<li><strong>Purchases.</strong> Google Play handles payment. Zavlo keeps on your phone what Google Play tells it: the receipt of your plan, its signature and when it was last checked, so that your plan also works offline. None of it is sent to us, and we never see your card or bank details.</li>
 </ul>
 <p>Like any internet request, these reach the services named above with your IP address. Their own privacy policies cover what they do with it.</p>
 <h2 id="when-you-write-to-us">When you write to us</h2>
 <p>Write to us, under Settings, opens your own email app with your message in it. Nothing is sent until you send it there. The message holds what you typed and, if you leave the switch on, Zavlo's version, your phone's model and its Android version. We use your message and address only to answer you.</p>
 <h2 id="pictures-and-papers-you-share">Pictures and papers you share</h2>
-<p>A picture of your card, a milestone or a letter leaves the phone only when you tap Share and choose where. Zavlo asks each time whether it shows only the pattern, percentages or real figures, and starts with the pattern. The net worth statement and the legacy file are made on the phone and saved only where you choose. Statements you import, and any password you type for them, are read on the phone; the password isn't kept.</p>
+<p>A picture of your card, a milestone or a letter leaves the phone only when you tap Share and choose where. Zavlo asks each time whether it shows only the pattern, percentages or real figures, and starts with the pattern. The net worth statement, the legacy file, the tax folder and the price lists you paste are made or read on the phone, and papers are saved only where you choose. Statements you import, and any password you type for them, are read on the phone; the password isn't kept.</p>
 <h2 id="backups-you-make">Backups you make</h2>
-<p>A backup file is encrypted with the password you choose. It holds your records and settings, and whether bank SMS and reminders were switched on, so that Zavlo can offer to switch them on again after a restore. It holds no messages, and no keys of price sources. Nobody can open it without that password, and we can't reset it.</p>
+<p>A backup file is encrypted with the password you choose. Nobody can open it without that password, and we can't reset it. If you turn on weekly Google Drive backup, a copy of that password is kept on this phone only, encrypted with a key in Android Keystore, so backups can run automatically. That copy never leaves this phone, and Erase everything deletes it. The backup holds your records and settings, the day your trial began, and whether bank SMS and reminders were switched on, so that Zavlo can offer to switch them on again after a restore. It holds no messages, and no keys of price sources. Before an import, a restore or a long list of prices, Zavlo also keeps a copy of your records on the phone so that you can go back. It keeps the newest five, encrypted with a key that never leaves the phone, and Erase everything deletes them.</p>
 <h2 id="deleting-your-data">Deleting your data</h2>
 <p>Settings, Erase everything deletes all of it from the phone, including prices fetched earlier and the details of price sources you connected. Only the day your trial began and your plan stay, so that erasing never loses a purchase. Uninstalling the app removes those too. Delete any backup files you saved, and the Zavlo folder in your Google Drive, yourself.</p>
 <h2 id="children">Children</h2>

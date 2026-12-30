@@ -1,85 +1,394 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- On the day the app is live on Google Play, change data-store="soon" below to data-store="live". Every button then becomes the Google Play badge. -->
+<html lang="en" data-store="soon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Zavlo: every rupee accounted for</title>
-<meta name="description" content="Zavlo is an offline net worth and spending app for Android. Everything you own, owe and spend, kept in an encrypted database on your own phone.">
+<meta name="description" content="Your flat, gold, EPF, shares and daily spends, less what you owe, in one number. An Android app that keeps it all on your own phone.">
 <meta name="theme-color" content="#070709">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zavlo">
 <meta property="og:title" content="Zavlo: every rupee accounted for">
-<meta property="og:description" content="Everything you own, owe and spend, kept on your own phone. No account, no ads, no tracking.">
+<meta property="og:description" content="Your flat, gold, EPF, shares and daily spends, less what you owe, in one number. Kept on your phone, where nobody else can see it.">
 <meta property="og:image" content="https://zavlo.aryanrh.in/img/share.png">
+<meta property="og:image:alt" content="Zavlo net worth app overview showing assets, loans and net worth">
 <meta property="og:url" content="https://zavlo.aryanrh.in/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://zavlo.aryanrh.in/">
 <link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
+<script src="site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Zavlo", "softwareVersion": "1.10.0", "description": "Net worth, spends, loans and family records in one private Android app.", "applicationCategory": "FinanceApplication", "operatingSystem": "Android 8.0 or later", "url": "https://zavlo.aryanrh.in/", "image": "https://zavlo.aryanrh.in/img/share.png", "offers": [{"@type": "Offer", "name": "Monthly", "price": "49", "priceCurrency": "INR", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "49", "priceCurrency": "INR", "billingDuration": "P1M"}}, {"@type": "Offer", "name": "Yearly", "price": "499", "priceCurrency": "INR", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "499", "priceCurrency": "INR", "billingDuration": "P1Y"}}, {"@type": "Offer", "name": "For life", "description": "First 500 people. ₹1,499 after that.", "price": "999", "priceCurrency": "INR"}]}</script>
 </head>
 <body>
-<header class="top">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top bar">
 <a class="brand" href="./"><img src="img/mark.webp" alt="" width="30" height="30">zavlo</a>
-<nav aria-label="Pages">
-<a href="privacy.html">Privacy</a>
-<a href="terms.html">Terms</a>
-<a href="disclaimer.html">Disclaimer</a>
+<nav aria-label="On this page">
+<a href="#tour">What it does</a>
+<a href="#private">Privacy</a>
+<a href="#price">Price</a>
+<a href="#questions">Questions</a>
 </nav>
+<a class="mini" href="#get"><span class="on-play">Get Zavlo</span><span class="not-yet">Coming soon</span></a>
 </header>
 
-<main>
+<main id="main">
+
 <div class="hero">
 <div>
 <h1>Every rupee <em>accounted for.</em></h1>
-<p>Zavlo is an Android app that adds up everything you own, owe and spend, and keeps it in an encrypted database on your own phone. No account. No ads. No tracking.</p>
-<!-- Once the app is live, turn this into a link: <a class="badge" href="https://play.google.com/store/apps/details?id=com.zavlo.app">Get it on Google Play</a> -->
-<span class="badge">Coming to Google Play</span>
-<p class="small">Everything is open for 14 days. Nothing to pay to begin.</p>
+<p>Your flat, your gold, your EPF and your shares, less every loan, in one number. Zavlo tells you how fresh each part of it is. Kept on your phone, where nobody else can see it.</p>
+<div class="get">
+<a class="play" href="https://play.google.com/store/apps/details?id=com.zavlo.app"><img src="img/google-play.png" alt="Get it on Google Play" width="646" height="250"></a>
+<a class="soon" href="mailto:contact@aryanrh.in?subject=Tell%20me%20when%20Zavlo%20is%20out">Email me at launch <span>Coming soon to Google Play. This opens your email app.</span></a>
 </div>
-<div class="stage" role="img" aria-label="A dark green metal card engraved with a fine pattern, a title and a name">
-<div class="card">
-<div class="face"><img class="sig" src="img/signature.svg" alt=""><span class="brand"><img src="img/mark.webp" alt="" width="24" height="24">zavlo</span><span class="name"><em>The Patient Architect</em><small>MEERA RAO</small></span></div>
-<div class="face back"><em>House of the Velvet Ibex and Anchor</em><small>7204 1185</small></div>
+<p class="small">For Android. Everything open for 14 days, no card asked.</p>
 </div>
+<div class="sum" id="sum">
+<canvas class="lines" id="lines" width="760" height="760" aria-hidden="true"></canvas>
+<div class="phone"><div class="screen">
+<div class="lab">Net worth</div>
+<div class="big" id="worth">₹1,04,61,000</div>
+<div class="pair"><div><div class="lab">You own</div><b id="own">₹1,46,44,000</b></div><div><div class="lab">You owe</div><b class="loss" id="owe">₹41,83,000</b></div></div>
+<ul class="rows" id="things">
+<li data-v="8500000"><i class="ic h">FL</i><span>Flat in Pune<small>House or flat</small></span><b>₹85,00,000</b></li>
+<li data-v="1420000"><i class="ic f">EP</i><span>EPF<small>Provident fund</small></span><b>₹14,20,000</b></li>
+<li data-v="3264000"><i class="ic m">SF</i><span>Shares and funds<small>14 holdings</small></span><b>₹32,64,000</b></li>
+<li data-v="1120000"><i class="ic g">AU</i><span>Gold jewellery<small>84 g, 22 carat</small></span><b>₹11,20,000</b></li>
+<li data-v="340000"><i class="ic c">SB</i><span>Savings<small>2 bank accounts</small></span><b>₹3,40,000</b></li>
+<li data-v="-4183000"><i class="ic l">HL</i><span>Home loan<small>14 years left</small></span><b class="loss">−₹41,83,000</b></li>
+</ul>
+</div></div>
+<div class="chips" aria-hidden="true"><span>The flat</span><span>EPF passbook</span><span>Demat account</span><span>Gold in the locker</span><span>Two bank accounts</span><span class="red">The home loan</span></div>
 </div>
 </div>
 
-<section>
-<h2>Shares are only part of it. <em>So is the flat, the gold and the loan.</em></h2>
-<p>Over 70 kinds of things to own, from EPF, PPF and NPS to jewellery by purity, land and ESOPs, less every loan you still pay. One true figure.</p>
-<div class="phones">
-<figure><img src="img/overview.webp" width="540" height="1199" alt="The overview page, with net worth and how it changed" loading="lazy"><figcaption><strong>One number</strong>What you own, less what you owe.</figcaption></figure>
-<figure><img src="img/spends.webp" width="540" height="1199" alt="The spends page, with entries grouped by day" loading="lazy"><figcaption><strong>Spends that write themselves</strong>From bank SMS, if you allow it. Read on the phone and never sent.</figcaption></figure>
-<figure><img src="img/standing.webp" width="540" height="1199" alt="The standing page, with an engraved card and a title" loading="lazy"><figcaption><strong>A standing of your own</strong>A title, a house and a pattern drawn from your wealth. It shows no amount.</figcaption></figure>
-<figure><img src="img/family.webp" width="540" height="1199" alt="The family page, with tax dates and a legacy file" loading="lazy"><figcaption><strong>An office for the family</strong>Who owns what, tax dates, and a legacy file in one locked PDF.</figcaption></figure>
+<section class="ask">
+<h2>What are you worth today? <em>Most people would have to guess.</em></h2>
+<p>The answer is spread over five apps, two passbooks and a locker. Zavlo puts it on one page, takes off what you owe, and keeps it right from then on.</p>
+</section>
+
+<section class="real">
+<h2>This is <em>the app</em></h2>
+<p>Zavlo's own screens, with a made-up family's figures. The moving ones on this page are drawn after them.</p>
+<div class="strip" tabindex="0" role="group" aria-label="Screens of the app, scroll sideways">
+<figure><img src="img/overview.webp" width="540" height="1199" alt="The overview page, with net worth and how it changed" loading="lazy"><figcaption>One number, less what you owe</figcaption></figure>
+<figure><img src="img/changes.webp" width="540" height="1199" alt="A card that lists what changed the net worth this month" loading="lazy"><figcaption>What changed it, and by how much</figcaption></figure>
+<figure><img src="img/spends.webp" width="540" height="1199" alt="The movements page, with each payment, its shop, time and category" loading="lazy"><figcaption>Every payment, named and sorted</figcaption></figure>
+<figure><img src="img/planner.webp" width="540" height="1199" alt="The page that answers when you could stop working" loading="lazy"><figcaption>The big questions, answered</figcaption></figure>
+<figure><img src="img/standing.webp" width="540" height="1199" alt="The standing page, with an engraved card and a title" loading="lazy"><figcaption>Your card, title and trophies</figcaption></figure>
+<figure><img src="img/family.webp" width="540" height="1199" alt="The family page, with tax dates and a legacy file" loading="lazy"><figcaption>An office for the family</figcaption></figure>
 </div>
 </section>
 
-<section>
-<h2>What leaves your phone, <em>in full</em></h2>
-<p>We have no server, so there is nowhere for your records to go. These are the only times Zavlo uses the internet, and most happen only if you set them up.</p>
+<section class="tour" id="tour">
+<h2>See it <em>do the work</em></h2>
+
+<div class="walk">
+<article class="chapter">
+<div class="words">
+<h3>Lunch is paid. <em>It writes itself down.</em></h3>
+<p>Let Zavlo read your bank SMS, and supported transactions can appear when you open the app, with shop and category filled in.</p>
+<p class="small">Off until you switch it on. Messages are read on the phone and never leave it.</p>
+</div>
+<div class="phone"><div class="screen scene s-sms">
+<div class="sms"><small>YOUR BANK · now</small>Rs.642.00 spent on card XX4821 at SWIGGY on 29-Dec. Not you? Call us.</div>
+<div class="lab">Spent this month</div>
+<div class="big" data-from="38210" data-to="38852" data-wait="1900">₹38,852</div>
+<div class="meter"><i></i></div>
+<div class="lab under">78% of your budget, 2 days to go</div>
+<ul class="rows">
+<li class="new"><i class="ic g">SW</i><span>Swiggy<small>Food &amp; dining · card</small></span><b>₹642</b></li>
+<li><i class="ic f">DM</i><span>DMart<small>Groceries · UPI</small></span><b>₹2,318</b></li>
+<li><i class="ic h">PT</i><span>Petrol<small>Fuel · card</small></span><b>₹1,500</b></li>
+<li><i class="ic m">AP</i><span>Pharmacy<small>Health · UPI</small></span><b>₹486</b></li>
+</ul>
+</div></div>
+</article>
+
+<article class="chapter">
+<div class="words">
+<h3>Know why <em>the number moved.</em></h3>
+<p>The market, your own savings, interest, a loan paid down: every rupee of the change has its reason beside it.</p>
+<p class="small">A line going up tells you little. This tells you who pushed it.</p>
+</div>
+<div class="phone"><div class="screen scene s-why">
+<div class="lab">What changed your net worth</div>
+<div class="big gain" data-from="0" data-to="93060" data-wait="200" data-sign="+">+₹93,060</div>
+<div class="lab under">1 Dec to today</div>
+<ul class="bars">
+<li><span>The market</span><b>+₹42,300</b><i class="w1"></i></li>
+<li><span>Money you put in</span><b>+₹35,000</b><i class="w2"></i></li>
+<li><span>Loans paid down</span><b>+₹18,640</b><i class="w3"></i></li>
+<li><span>Interest you earned</span><b>+₹9,120</b><i class="w4"></i></li>
+<li><span>Taken from savings</span><b class="loss">−₹12,000</b><i class="w5 red"></i></li>
+</ul>
+<p class="line">“₹35,000 of this you put in yourself. The market can't take credit for that.”</p>
+</div></div>
+</article>
+
+<article class="chapter">
+<div class="words">
+<h3>Stop the charge <em>before it happens.</em></h3>
+<p>Free trials, streaming, the gym you left in March. Zavlo lists your autopays, warns you days ahead and shows how to cancel an autopay.</p>
+<p class="small">Card bills, EMIs, premiums and advance tax get the same early word.</p>
+</div>
+<div class="phone"><div class="screen scene s-bill">
+<div class="duo"><div><div class="lab">Next 30 days</div><b data-from="19399" data-to="17900" data-wait="2300">₹17,900</b></div><div><div class="lab">Saved by cancelling</div><b class="gain" data-from="0" data-to="1499" data-wait="2300">₹1,499</b></div></div>
+<div class="lab under">Cancel in time</div>
+<div class="bill"><i class="ic g">MV</i><span>Movie app<small class="warn">Charges 31 Dec, in 2 days</small></span><b>₹1,499</b><u>I cancelled it</u><q>Cancelled. That money stays yours.</q></div>
+<div class="lab under">You pay</div>
+<ul class="rows">
+<li><i class="ic c">EL</i><span>Electricity<small>Due in 4 days</small></span><b>₹2,140</b></li>
+<li><i class="ic m">CC</i><span>Credit card<small>Due in 6 days</small></span><b>₹14,699</b></li>
+<li><i class="ic f">BB</i><span>Broadband<small>Due in 13 days</small></span><b>₹1,061</b></li>
+</ul>
+</div></div>
+</article>
+
+<article class="chapter">
+<div class="words">
+<h3>Tax time is <em>one file.</em></h3>
+<p>Gains on what you sold, interest you earned, interest you paid and what you hold abroad, put together for the year and saved as a PDF for your accountant.</p>
+<div class="trade-example">
+<div class="lab">One sale, from statement to PDF</div>
+<ol>
+<li><span>Broker statement</span><strong>Bought 100 at ₹400<br>Sold 40 at ₹450</strong></li>
+<li><span>Still held</span><strong>60 shares</strong></li>
+<li><span>Gain before charges</span><strong>40 × ₹50 = ₹2,000</strong></li>
+</ol>
+</div>
+<p class="small">A record to work from. Zavlo doesn't file returns or give tax advice.</p>
+</div>
+<div class="phone"><div class="screen scene s-tax">
+<div class="lab">Your tax folder</div>
+<div class="mid">FY 2026-27</div>
+<ul class="rows plain">
+<li><span>Gains on what was sold</span><b data-from="0" data-to="2000" data-wait="350">₹2,000</b></li>
+<li><span>Interest earned</span><b>₹54,910</b></li>
+<li><span>Tax-free interest</span><b>₹1,02,360</b></li>
+<li><span>Interest paid on loans</span><b>₹2,81,450</b></li>
+<li><span>Held abroad</span><b>3 entries</b></li>
+</ul>
+<div class="paper-out"><strong>Tax year 2026-27</strong><i></i><i></i><i></i><i></i><i></i><i></i><small>Locked with a password, if you like</small></div>
+</div></div>
+</article>
+
+<article class="chapter">
+<div class="words">
+<h3>If your family had to ask, <em>they'd know.</em></h3>
+<p>Where the will is, whom to call, which policy to claim. Zavlo asks you nine questions and puts the answers in one locked PDF for the person you trust.</p>
+<p class="small">Once a year it reminds you to save a fresh one.</p>
+</div>
+<div class="phone"><div class="screen scene s-legacy">
+<div class="lab">If your family had to ask today</div>
+<div class="mid">They would find <b data-from="3" data-to="9" data-wait="500" data-plain>9</b> of 9 answers.</div>
+<div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<dl class="qa">
+<div><dt>Whom do we call first?</dt><dd>Asha, our accountant</dd></div>
+<div><dt>Where are the will and the deeds?</dt><dd>Bank locker, second key with Asha</dd></div>
+<div><dt>Is there insurance to claim?</dt><dd>Term cover, for ₹1,00,00,000</dd></div>
+<div><dt>What goes on being charged?</dt><dd>Four autopays, and how to stop them</dd></div>
+</dl>
+</div></div>
+</article>
+
+<article class="chapter">
+<div class="words">
+<h3>Lose the phone. <em>Keep every rupee of it.</em></h3>
+<p>Save one password-protected file to Google Drive or anywhere you like. For automatic weekly backups, Zavlo keeps an encrypted copy of the password on this phone. That copy stays here. On a new phone, you’ll need the password to open the file.</p>
+<p class="small">It shows what is inside before it replaces anything. And Zavlo keeps a copy from before every import, so a wrong file can be taken back.</p>
+</div>
+<div class="phone"><div class="screen scene s-safe">
+<div class="lab">Restore this backup?</div>
+<div class="lock"><b aria-hidden="true"></b><span>zavlo-backup-2026-12-28.zip<small>Made on 28 Dec 2026</small></span></div>
+<div class="pass" role="img" aria-label="A password, typed"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<ul class="rows plain">
+<li><span>Holdings</span><b data-from="0" data-to="19" data-wait="2300" data-plain>19</b></li>
+<li><span>Spends and payments</span><b data-from="0" data-to="1284" data-wait="2500" data-plain>1,284</b></li>
+<li><span>Loans</span><b data-from="0" data-to="2" data-wait="2700" data-plain>2</b></li>
+<li><span>Goals</span><b data-from="0" data-to="4" data-wait="2900" data-plain>4</b></li>
+</ul>
+<div class="line">Welcome back. Everything is here.</div>
+</div></div>
+</article>
+</div>
+</section>
+
+<section class="engrave" id="card">
+<div>
+<h2>Made out <em>to you.</em></h2>
+<p>Money apps hand you a chart. Zavlo hands you a card, with your name, your title and a pattern engraved from what you've built. It shows no amount, so you can show it to anyone.</p>
+<div class="maker">
+<label for="who">Your name</label>
+<input id="who" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Meera Rao">
+<fieldset><legend>Finish</legend>
+<button type="button" class="dot" data-look="emerald" aria-pressed="true">Emerald</button>
+<button type="button" class="dot" data-look="gold" aria-pressed="false">Champagne gold</button>
+<button type="button" class="dot" data-look="sapphire" aria-pressed="false">Sapphire</button>
+<button type="button" class="dot" data-look="rose" aria-pressed="false">Rosé</button>
+<button type="button" class="dot" data-look="platinum" aria-pressed="false">Platinum</button>
+<button type="button" class="dot" data-look="ruby" aria-pressed="false">Ruby</button>
+<button type="button" class="dot" data-look="amethyst" aria-pressed="false">Amethyst</button>
+</fieldset>
+<button type="button" class="soon keep" id="keep">Save my card as a picture</button>
+</div>
+<p class="small">Drawn here from your name alone, and nothing you type is sent. In the app it is drawn from your own wealth, and grows with it.</p>
+</div>
+<button type="button" class="stage" id="turn">
+<span class="card" id="metal">
+<span class="face"><canvas id="sig" width="640" height="640" aria-hidden="true"></canvas><span class="brand"><img src="img/mark.webp" alt="" width="24" height="24">zavlo</span><span class="name"><em id="title">The Patient Architect</em><small id="owner">MEERA RAO</small></span></span>
+<span class="face back"><em id="house">House of the Velvet Ibex and Anchor</em><small id="number">7204 1185</small></span>
+</span>
+<span class="small">Tap the card to turn it over</span>
+</button>
+</section>
+
+<section class="said" id="said">
+<h2>It notices <em>what you did right</em></h2>
+<ul id="says">
+<li>You have been at this for 6 years. Consistency is the least talked about luxury.</li>
+<li>₹2,640 less than by this day last month. Beautifully controlled.</li>
+<li>Your longest SIP has run for 38 months. This is how quiet fortunes are made.</li>
+<li>Home loan ends in 4 months. Nearly yours.</li>
+<li>A dip on the last market day. You have seen these before, and you are still here.</li>
+<li>Markets are resting today. So can you.</li>
+</ul>
+<p>Zavlo greets you by name, with a line worked out from your own figures. None of them is made up to please you. Along the way there are trophies to earn, a letter every month, and your year, ready to look back on.</p>
+</section>
+
+<section class="when" id="freedom">
+<div>
+<h2>When could you <em>stop working?</em></h2>
+<p>Move the sliders for a rough date. In the app you don't have to: Zavlo knows your real figures, takes your loans into account, and shows what a loan paid early or a new car does to the date.</p>
+<div class="slides">
+<label for="have">You have <output id="have-out" for="have">₹15 lakh</output></label><input id="have" type="range" min="0" max="40" value="15">
+<label for="save">You save every month <output id="save-out" for="save">₹40,000</output></label><input id="save" type="range" min="0" max="40" value="16">
+<label for="spend">You spend every month <output id="spend-out" for="spend">₹60,000</output></label><input id="spend" type="range" min="0" max="40" value="16">
+</div>
+</div>
+<div class="answer" aria-live="polite">
+<p class="small" id="lead">You could stop in</p>
+<p class="date" id="when">July 2050</p>
+<svg id="road" viewBox="0 0 520 200" role="img" aria-label="Your money growing until it is enough"><line x1="0" x2="520" y1="26" y2="26"/><path id="under"/><path id="over"/></svg>
+<p id="sooner">₹10,000 more a month brings it closer.</p>
+<p class="small">Assumes your money grows 10% a year after tax, prices rise 6%, and 30 years of spending is enough. An estimate, not advice. It is worked out in your browser and nothing is sent.</p>
+</div>
+</section>
+
+<section class="kinds">
+<h2>The flat counts. <em>So does the gold in the locker.</em></h2>
+<p>Over 70 kinds of things to own, each valued in its own way: gold by weight and purity, PPF by its rate, a deposit to the day. Then every loan and card bill is taken off.</p>
+<ul class="wall" id="wall"><li>Shares</li><li>Mutual funds</li><li>EPF</li><li>PPF</li><li>NPS</li><li>Sukanya Samriddhi</li><li>Fixed deposits</li><li>Gold jewellery</li><li>Sovereign Gold Bonds</li><li>House or flat</li><li>Farm land</li><li>Post Office savings</li><li>US stocks</li><li>ESOPs</li><li>Silver</li><li>Gratuity</li><li>LIC policies</li><li>ULIPs</li><li>REITs</li><li>NRE and FCNR deposits</li><li>Tax-free bonds</li><li>Chit funds</li><li>Crypto</li><li>Unlisted shares</li><li>PMS and AIF</li><li>Business share</li><li>Money lent</li><li>Vehicles</li><li>Watches</li><li>Art</li><li>Club membership</li><li>Cash in hand</li></ul>
+<div class="move">
+<h3>Moving in takes minutes</h3>
+<p>Bring a statement from Zerodha, Groww, Upstox, Angel One, Dhan, ICICI Direct, HDFC Securities, Kotak Neo, 5paisa and others, or one PDF from NSDL, CDSL, CAMS or KFintech. Zavlo reads it on the phone and shows you what it found before anything is saved.</p>
+<p class="small">These names belong to their owners. Zavlo isn't connected with any of them.</p>
+</div>
+</section>
+
+<section class="also">
+<h2>And <em>all of this</em></h2>
 <dl>
-<div><dt>Prices</dt><dd>Zavlo comes without a price service. Type prices, take them from a statement, or connect your own Angel One account or an address of your choice. Your keys stay sealed on the phone.</dd></div>
-<div><dt>Google Drive</dt><dd>If you choose it, Zavlo saves your backup to your own Google Drive. The file is locked with your password first. Zavlo asks Google only for access to the files it made itself, and can't see anything else in your Drive.</dd></div>
-<div><dt>Crypto wallets</dt><dd>If you add a wallet address, it is looked up on a public blockchain explorer to read the balance.</dd></div>
-<div><dt>Purchases</dt><dd>Google Play takes the payment. Zavlo learns only which plan is active.</dd></div>
+<div><dt>Bills and renewals</dt><dd>Cards, EMIs, premiums, rent and autopays, with a reminder days before.</dd></div>
+<div><dt>SIPs and step-ups</dt><dd>What each one has put in, the yearly raise, and when it is due next.</dd></div>
+<div><dt>Loans</dt><dd>What is left, the day it ends, and what one extra payment saves.</dd></div>
+<div><dt>Budgets and goals</dt><dd>A figure a day you can spend, and how close the big things are.</dd></div>
+<div><dt>A bad year, in advance</dt><dd>What a market fall would take, and whether your family would manage without you.</dd></div>
+<div><dt>Long term, to the day</dt><dd>When each purchase turns long term, so you don't sell a week too early.</dd></div>
+<div><dt>How sure is it?</dt><dd>What part of your total rests on a recent price, and which few to look up again.</dd></div>
+<div><dt>True returns</dt><dd>What each rupee really earned a year. Connect your Angel One account to see it next to the Nifty 50.</dd></div>
+<div><dt>Splits and bonuses</dt><dd>Zavlo notices when a share seems to have split, asks you, and puts units, cost and tax right.</dd></div>
+<div><dt>The right card</dt><dd>Which of your credit cards pays back most for groceries, fuel or travel.</dd></div>
+<div><dt>US stocks</dt><dd>The gain in dollars and in rupees, and how much of it is only the rupee moving.</dd></div>
+<div><dt>Crypto</dt><dd>Balances from public addresses on 32 networks. Never a private key.</dd></div>
+<div><dt>Family and HUF</dt><dd>Mark what belongs to whom, then see one person or everyone.</dd></div>
+<div><dt>A widget</dt><dd>Your net worth on the home screen, hidden until you say otherwise.</dd></div>
+<div><dt>Seven finishes</dt><dd>From emerald to rose gold, down to the icon on your phone.</dd></div>
+<div><dt>Backups</dt><dd>One encrypted file, on your phone or in your own Google Drive.</dd></div>
+<div><dt>Second thoughts</dt><dd>Imported the wrong file? Go back to how things stood before it.</dd></div>
+<div><dt>Tax dates</dt><dd>Advance tax in time, and how much of the year's tax-free gain is still yours to use.</dd></div>
+<div><dt>If rates move</dt><dd>See what half a percent more does to your loan: the months, the interest and the EMI.</dd></div>
+<div><dt>A page for your family</dt><dd>One sheet for the locker that tells them how to open your backup. You write the password in by hand.</dd></div>
+<div><dt>A sample family</dt><dd>Look around with made-up figures before you type a single one of yours.</dd></div>
+</dl>
+</section>
+
+<section id="private">
+<h2>We can't see your money. <em>There is nowhere to look.</em></h2>
+<p>We run no server for your records, so there is no account to make and none to leak. They live in an encrypted database on your phone, and you can lock the app with a PIN, fingerprint or face unlock. Switch on flight mode and your records still open.</p>
+<h3 class="gap">The only times Zavlo goes online</h3>
+<dl>
+<div><dt>Prices</dt><dd>Type prices or import them offline. If you connect Angel One or another source, Zavlo sends requests directly to it. These can include your API key, search terms, stock symbols, ISINs and dates. Saved credentials are encrypted on your phone.</dd></div>
+<div><dt>Google Drive</dt><dd>If you choose it, your backup goes to your own Drive, locked with your password first. Zavlo asks Google only for the files it made itself and can't see anything else there.</dd></div>
+<div><dt>Crypto wallets</dt><dd>Public blockchain services use your wallet address and token contracts to look up balances. The Bitcoin page also looks up confirmed transactions.</dd></div>
+<div><dt>Purchases</dt><dd>Google Play takes the payment. The receipt stays on your phone, so your plan works offline too.</dd></div>
+<div><dt>Updates and messages</dt><dd>When you open it, at most every half hour, Zavlo reads one small public file from this website for updates, messages and government savings rates. It sends nothing about you, GitHub sees your IP address as with any web page, and one switch turns it off.</dd></div>
 </dl>
 <p>The <a href="privacy.html">privacy policy</a> has every detail.</p>
 </section>
 
-<section>
-<h2>Fourteen days open. <em>Then your choice.</em></h2>
-<p>After the trial a limited free version stays, and nothing you entered is ever deleted. Zavlo Plus keeps everything open.</p>
-<div class="plans">
-<div><b>₹49</b>a month</div>
-<div><b>₹499</b>a year</div>
-<div><b>₹1,499</b>once, for life. ₹999 for the first 500 people.</div>
+<section class="versus">
+<h2>Next to what <em>you use now</em></h2>
+<div class="wide-table" tabindex="0" role="group" aria-label="Comparison, scroll sideways">
+<table>
+<thead><tr><td></td><th scope="col">A spreadsheet</th><th scope="col">An app with an account</th><th scope="col">Zavlo</th></tr></thead>
+<tbody>
+<tr><th scope="row">Flat, gold, EPF and loans in one figure</th><td>If you build it</td><td>Some do</td><td>Yes</td></tr>
+<tr><th scope="row">Writes down your spends</th><td>No</td><td>Some do</td><td>Yes, if you allow it</td></tr>
+<tr><th scope="row">Where your records live</th><td>In a file</td><td>On the company's servers</td><td>On your phone</td></tr>
+<tr><th scope="row">Ads, or loans for sale</th><td>No</td><td>Some have them</td><td>Never</td></tr>
+<tr><th scope="row">Works without internet</th><td>Yes</td><td>Usually not</td><td>Yes</td></tr>
+<tr><th scope="row">What it costs</th><td>Your Sundays</td><td>Often free</td><td>₹49 a month, or less</td></tr>
+</tbody>
+</table>
 </div>
-<p class="small">Google Play shows the price before you confirm. Subscriptions renew until you cancel them there.</p>
+</section>
+
+<section id="price">
+<h2>Open for 14 days. <em>Then ₹1.37 a day.</em></h2>
+<p>That is the yearly plan. One late fee on a credit card can cost more than a year of Zavlo.</p>
+<div class="plans three">
+<div><span>Monthly</span><b>₹49</b><p>a month. Leave whenever you like.</p></div>
+<div><span>Yearly</span><b>₹499</b><p>a year. ₹89 less than paying monthly.</p></div>
+<div class="best"><span>For life</span><b>₹999</b><p>once, for the first 500 people. ₹1,499 after that. About the price of two years, then nothing ever again.</p></div>
+</div>
+<p>All three open everything. If you don't choose one after the trial, a free version stays with 3 holdings, 1 SIP, 1 loan, 1 crypto wallet, 3 bills, this month's spends and prices once a week. Nothing you entered is deleted, and a backup file is always yours to save.</p>
+<details class="more"><summary>What stops without a plan?</summary><p>These stop: reading or pasting bank SMS, earlier months of spends, statement import, automatic SIP orders, reminders, risk and rebalancing, all but the first big question, family view, tax desk and folder, legacy file, PDFs (except the backup recovery page), colour themes, card finishes and matching app icons, amounts on the widget and Google Drive backup.</p></details>
+<p class="small">Google Play shows the price before you confirm. The monthly and yearly plans renew until you cancel them there, and need a moment online every 21 days so that Google Play can confirm them. The plan for life has no such limit.</p>
+</section>
+
+<section id="questions" class="faq">
+<h2>Fair <em>questions</em></h2>
+<details><summary>What if I lose my phone?</summary><p>With a backup, your financial records and settings come back on the new one. Price-source connections, credentials, your app PIN, fingerprint unlock, SMS and reminder permissions stay on the old phone and need setting up again. Keep the backup in your own Google Drive or as a file anywhere you like, locked with a password only you know. Without a backup or its password nobody can bring your records back, not even us, so Zavlo reminds you to make one. Write the password down somewhere safe.</p></details>
+<details><summary>Does Zavlo need my bank login?</summary><p>No. It never asks for a bank password or an OTP. It works from what you type, statements you open in it, and SMS alerts if you allow them.</p></details>
+<details><summary>Why don't prices update by themselves?</summary><p>Exchanges charge for the right to show their prices inside a paid app, and we won't take them without it. Connect your own Angel One account and Zavlo fetches the prices of your shares and exchange-traded funds. For mutual funds and everything else, open a fresh statement, paste a list or type the price. Deposits, PPF and EPF work themselves out.</p></details>
+<details><summary>Do I get the 14 days without paying?</summary><p>Yes. Everything opens the first time you start the app, with no card and no plan to cancel.</p></details>
+<details><summary>Is there an iPhone version?</summary><p>Not now. Zavlo is for phones and tablets with Android 8 or later.</p></details>
+<details><summary>Will it tell me what to buy?</summary><p>No. Zavlo counts, reminds and explains. It gives no investment or tax advice and earns nothing from what you own.</p></details>
+<details><summary>Who is behind it?</summary><p>An independent developer. No bank, broker or advertiser has a hand in Zavlo, and its plans are its only income. Write to <a href="mailto:contact@aryanrh.in">contact@aryanrh.in</a> with any question.</p></details>
+<details><summary>Can my family use it too?</summary><p>One phone can hold the whole family's wealth, sorted by who owns what. Each person who wants it on their own phone needs their own copy of the app.</p></details>
+</section>
+
+<section class="last" id="get">
+<h2>You earned every one of them. <em>Know where they are.</em></h2>
+<div class="get">
+<a class="play" href="https://play.google.com/store/apps/details?id=com.zavlo.app"><img src="img/google-play.png" alt="Get it on Google Play" width="646" height="250"></a>
+<a class="soon" href="mailto:contact@aryanrh.in?subject=Tell%20me%20when%20Zavlo%20is%20out">Email me at launch <span>Coming soon to Google Play. This opens your email app.</span></a>
+</div>
+<p class="small">14 days with everything open. No account to make.</p>
 </section>
 </main>
 
 <footer>
-<p>© 2026 Zavlo · <a href="mailto:contact@aryanrh.in">contact@aryanrh.in</a></p>
-<p>Zavlo keeps records. It gives no investment or tax advice and isn't a government app. <a href="disclaimer.html">Disclaimer</a></p>
+<p>© 2026 Zavlo · <a href="mailto:contact@aryanrh.in">contact@aryanrh.in</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="disclaimer.html">Disclaimer</a></p>
+<p>Zavlo keeps records. It gives no investment or tax advice and isn't a government app.</p>
+<p class="play-note">Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </footer>
 </body>
 </html>
