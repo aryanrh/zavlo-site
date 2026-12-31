@@ -85,8 +85,8 @@ h2 em,h3 em{color:var(--gain)}
 .held-on .chapter .phone{display:none}
 .held{position:absolute;inset:0 0 0 52%}
 .held .phone{position:sticky;top:calc(50vh - 350px + 36px)}
-.scene{transition:opacity .45s}
-.js .scene:not(.on){opacity:0}
+.scene{transition:opacity .45s,visibility .45s}
+.js .scene:not(.on){opacity:0;visibility:hidden} /* Hidden from screen readers too: only one scene plays */
 .js .scene:not(.on) *{animation:none!important}
 .on .rows li,.on .bars li,.on .qa div,.on .bill,.on .line{animation:rise .7s var(--ease) both}
 .on li:nth-child(1),.on .qa div:nth-child(1){animation-delay:.25s}.on li:nth-child(2),.on .qa div:nth-child(2){animation-delay:.5s}.on li:nth-child(3),.on .qa div:nth-child(3){animation-delay:.75s}.on li:nth-child(4),.on .qa div:nth-child(4){animation-delay:1s}.on li:nth-child(5){animation-delay:1.25s}
@@ -185,7 +185,7 @@ fieldset legend{margin-bottom:12px}
 .face .brand::before{width:24px}
 :is([data-look=gold],[data-look=rose],[data-look=platinum]) .face .brand::before{background:var(--ink);clip-path:none;mix-blend-mode:normal}
 .face .name{position:relative;display:block}
-.face em{display:block;color:var(--ink);font-size:clamp(22px,2.7vw,32px)}
+.face em{display:block;color:var(--ink);font-size:clamp(24px,2.7vw,32px)}
 .face small{letter-spacing:.14em;color:var(--ink2);text-transform:uppercase}
 .back{transform:rotateY(180deg);align-items:center;justify-content:center;text-align:center;gap:10px}
 

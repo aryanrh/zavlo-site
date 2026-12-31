@@ -205,7 +205,13 @@ $('#keep').addEventListener('click', async () => {
   } catch { /* Browser blocked canvas export; leave page intact. */ }
 });
 const lean = (x, y) => { metal.style.setProperty('--ry', `${x * 34}deg`); metal.style.setProperty('--rx', `${y * -20}deg`); metal.style.setProperty('--shine', `${50 + x * 90}%`); };
-const turn = by => { turned += by; metal.style.setProperty('--turn', `${turned}deg`); };
+const faces = $$('.face');
+const turn = by => {
+  turned += by;
+  metal.style.setProperty('--turn', `${turned}deg`);
+  faces.forEach((f, i) => f.setAttribute('aria-hidden', turned / 180 % 2 !== i)); // Only the side that is up is read out
+};
+turn(0);
 stage.addEventListener('click', () => { metal.classList.remove('live'); turn(180); });
 if (!still) {
   stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); metal.classList.add('live'); lean((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5); });
@@ -238,7 +244,7 @@ function answer() {
   const end = m || 360, top = need / 0.87 || 1;
   let line = '';
   for (let i = 0; i <= 60; i++) line += `${i ? 'L' : 'M'}${(i / 60 * 520).toFixed(1)} ${Math.max(0, 200 - after(end * i / 60, have, save) / top * 200).toFixed(1)}`;
-  $('#road').setAttribute('aria-label', m === null ? 'Savings curve over 60 years; goal not reached yet' : 'Your money growing until it is enough');
+  $('#road').setAttribute('aria-label', m === null ? 'Savings curve over 30 years; goal not reached yet' : 'Your money growing until it is enough');
   $('#over').setAttribute('d', line);
   $('#under').setAttribute('d', `${line}L520 200L0 200Z`);
 }
