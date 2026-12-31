@@ -1,5 +1,10 @@
 {
   "update": { "version": 11000, "name": "1.10.0", "needed": 0, "what": "" },
   "messages": [],
-  "rates": []
+  "rates": [
+    {
+      "from": "2027-01-01", "until": "2027-03-31", "source": "Finance Ministry order, 31 Dec 2026",
+      "percent": { "PPF": 7.1, "SSY": 8.2, "SCSS": 8.2, "NSC": 7.7, "KVP": 7.5, "MIS": 7.4, "PO_RD": 6.7, "PO_TD": 7.5, "PO_TD_12": 6.9, "PO_TD_24": 7.0, "PO_TD_36": 7.1 }
+    }
+  ]
 }
