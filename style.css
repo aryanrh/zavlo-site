@@ -55,7 +55,7 @@ dd{max-width:44em}
 .paper h2{font-size:23px;margin:44px 0 12px}
 .paper p+p,.paper ul+p,.paper p+ul{margin-top:14px}
 .paper .date{font:400 13px/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--dim);margin:14px 0 28px}
-.trail ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 20px;font:400 13px/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--dim)}
+.trail ol{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;list-style:none;padding:0;margin:0 0 20px;font:400 13px/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--dim)}
 .trail li+li{margin:0}
 .trail li+li::before{content:"›";margin-right:8px;color:var(--dim)}
 .trail a{font:inherit;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
