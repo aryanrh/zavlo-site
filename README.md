@@ -1,6 +1,6 @@
 # zavlo.aryanrh.in
 
-The website of Zavlo: front page, privacy policy, terms and disclaimer. Plain HTML, CSS and two small scripts: `site.js` for the front page's animations, and `look.js`, which makes every page wear the finish picked on the front page. The pick is kept in the visitor's own browser. No cookies, no trackers, no libraries, nothing loaded from anywhere else.
+The website of Zavlo: front page, privacy policy, terms and disclaimer. Plain HTML, CSS and two small scripts: `site.js` for the front page's animations, and `look.js`, which makes every page wear the finish picked on the front page. The pick is kept in the visitor's own browser. No cookies, no trackers, no libraries, nothing loaded from anywhere else. Each page's Content-Security-Policy allows its own scripts only.
 
 ## Put it online
 
@@ -23,7 +23,9 @@ These are first-time setup steps. This checkout already has a Git repository and
    |---|---|---|
    | CNAME | `zavlo` | `YOUR-USER-NAME.github.io` |
 
-   On Cloudflare, set it to **DNS only** (grey cloud), or GitHub can't make the certificate.
+   On Cloudflare, set it to **DNS only** (grey cloud) until GitHub has made the certificate. Since 29 December 2026 it is **Proxied** (orange cloud), so visitors reach Cloudflare, which fetches the pages from GitHub. The privacy policy and the front page name both.
+
+   Cloudflare can add its Web Analytics script to proxied pages by itself (Analytics & Logs, Web Analytics, `aryanrh.in`, automatic setup). The pages' policy keeps it from running, and the site promises no trackers, so leave it off for this name.
 
 4. In the repository: Settings, Pages. Source **Deploy from a branch**, branch **main**, folder **/ (root)**, Save. The custom domain `zavlo.aryanrh.in` fills itself in from the file `CNAME`.
 5. When the check turns green (minutes, at times a few hours), tick **Enforce HTTPS**.
